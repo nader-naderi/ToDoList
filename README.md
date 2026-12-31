@@ -1,3 +1,19 @@
+# ToDoList — layered ASP.NET Core API prototype
+
+Small .NET 7 experiment for task CRUD and repository-level testing. The focus is separation of data operations and service logic rather than a production task management product.
+
+## Source and architecture
+- [ToDoList/Program.cs](ToDoList/Program.cs): dependency injection, EF Core SQL Server and controller mapping.
+- [ToDoList/Repository/IRerpository.cs](ToDoList/Repository/IRerpository.cs): generic repository contract and asynchronous item CRUD implementation.
+- [TodoListApp.UnitTest](TodoListApp.UnitTest): NUnit/Moq test project, including repository tests for adding, retrieving and deleting items.
+
+## Reproduce / inspect
+Restore/build `ToDoList/ToDoList.csproj` with the .NET 7 SDK; configure a disposable SQL Server database before running. Execute `dotnet test TodoListApp.UnitTest/TodoListApp.UnitTest.csproj` to validate test behavior. No tests or runtime were executed for this review. Authentication, UI and other enhancements in the original roadmap are not claimed as implemented.
+
+**Engineering value:** testable repository interfaces, async data access and dependency injection.
+
+## Original project notes and roadmap
+
 # ToDoList
 
 Welcome to the ToDoList project! This is a simple project for managing your tasks and to-dos.
@@ -56,3 +72,4 @@ For detailed documentation on how to use the ToDoList application, refer to the 
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+
